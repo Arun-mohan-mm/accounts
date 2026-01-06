@@ -1,0 +1,68 @@
+
+
+{% extends 'base_admin.html' %}
+
+{% load static %}
+
+{% block title %}Edit Branch{% endblock %}
+
+{% block content %}
+
+    <div class="container py-5">
+        <div class="col-lg-6 col-md-8 mx-auto bg-white p-4 rounded shadow">
+            <h2 class="text-center mb-4 fw-bold text-primary">Edit Branch</h2>
+
+            <form action="{% url 'edit_branch_adm' branch.id %}" method="POST" novalidate>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="branch_name" class="form-label">Branch Name</label>
+                    <input type="text" id="branch_name" name="branch_name" class="form-control"
+                        value="{{ branch.branch_name }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="place" class="form-label">Place</label>
+                    <input type="text" id="place" name="place" class="form-control"
+                        value="{{ branch.place }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="branch_address" class="form-label">Branch Address</label>
+                    <textarea id="branch_address" name="branch_address" class="form-control" rows="3"
+                        required>{{ branch.branch_address }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="pin_number" class="form-label">PIN Number</label>
+                    <input type="text" id="pin_number" name="pin_number" class="form-control"
+                        value="{{ branch.pin_number }}">
+                </div>
+
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone</label>
+                    <input type="text" id="phone" name="phone" class="form-control"
+                        value="{{ branch.phone }}">
+                </div>
+
+                <div class="mb-3">
+                    <label for="gstin" class="form-label">GSTIN</label>
+                    <input type="text" id="gstin" name="gstin" class="form-control"
+                        value="{{ branch.gstin }}">
+                </div>
+
+                <div class="mb-3">
+                    <label for="cin" class="form-label">CIN</label>
+                    <input type="text" id="cin" name="cin" class="form-control"
+                        value="{{ branch.cin }}">
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'mnge_branches_adm' %}" class="btn btn-outline-secondary">Back</a>
+                    <button type="submit" class="btn btn-success px-4">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

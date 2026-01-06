@@ -1,0 +1,21 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}Edit Account Type{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+  <h3 class="fw-bold text-primary mb-3">Edit Account Type</h3>
+
+  <form method="POST" action="{% url 'edit_account_type_adm' account_type.id %}">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="accountType" class="form-label">Account Type</label>
+      <input type="text" id="accountType" name="account_type" value="{{ account_type.account_type }}"
+             class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{% url 'account_type_adm' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

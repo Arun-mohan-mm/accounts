@@ -1,0 +1,142 @@
+{% extends 'base_sidebar_staff.html' %}
+{% load static %}
+
+{% block page_content %}
+
+<style>
+    main {
+    margin-left: 0 !important;
+  }
+  .table-responsive {
+    max-height: 70vh;
+  }
+  .search-box {
+    max-width: 300px;
+  }
+
+</style>
+
+<div class="container mt-4">
+
+    <h3 class="fw-bold text-primary mb-2">{{ gtg.branch_name }}</h3>
+
+    <!-- ================= ASSETS ================= -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Assets</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th class="text-end">Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in asset_list %}
+                    <tr>
+                        <td>{{ a.name }}</td>
+                        <td class="text-end">{{ a.balance }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2" class="text-center text-muted">No asset accounts</td></tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <th>Total Assets</th>
+                        <th class="text-end">{{ asset_total }}</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================= LIABILITIES ================= -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">Liabilities</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th class="text-end">Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for l in liability_list %}
+                    <tr>
+                        <td>{{ l.name }}</td>
+                        <td class="text-end">{{ l.balance }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2" class="text-center text-muted">No liability accounts</td></tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <th>Total Liabilities</th>
+                        <th class="text-end">{{ liability_total }}</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================= CAPITAL ================= -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Capital</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th class="text-end">Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in capital_list %}
+                    <tr>
+                        <td>{{ c.name }}</td>
+                        <td class="text-end">{{ c.balance }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2" class="text-center text-muted">No capital accounts</td></tr>
+                    {% endfor %}
+                    
+                    <!-- PROFIT / LOSS transferred to capital -->
+                    <tr class="{% if net_profit >= 0 %}text-success{% else %}text-danger{% endif %}">
+                        <td><strong>Net Profit / (Loss)</strong></td>
+                        <td class="text-end"><strong>{{ net_profit }}</strong></td>
+                    </tr>
+                </tbody>
+
+                <tfoot class="table-light">
+                    <tr>
+                        <th>Total Capital (Adjusted)</th>
+                        <th class="text-end">{{ capital_total }}</th>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- ================= FINAL TOTAL ================= -->
+    <div class="alert alert-info fs-5">
+        <strong>Total Liabilities + Capital: </strong>
+        {{ total_liabilities_and_capital }}
+    </div>
+    
+    <div class="alert alert-secondary fs-5">
+        <strong>Total Assets: </strong>
+        {{ asset_total }}
+    </div>
+
+</div>
+{% endblock %}

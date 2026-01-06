@@ -1,0 +1,51 @@
+{% extends 'base_staff.html' %}
+
+{% load static %}
+
+
+{% block title %}Change password{% endblock %}
+
+{% block content %}
+
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8 col-sm-10">
+        <div class="card shadow border-0 rounded-4">
+          <div class="card-body p-4 p-md-5">
+
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3 class="text-primary fw-bold mb-0">Change password</h3>
+              <a href="{% url 'staff_home' %}" class="btn btn-outline-secondary btn-sm">
+                ← Back
+              </a>
+            </div>
+
+            <!-- Form -->
+            <form action="{% url 'update_pr_staff' %}" method="POST" class="needs-validation" novalidate>
+              {% csrf_token %}
+
+
+              <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" id="password" class="form-control"
+                       placeholder="New password">
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary py-2">Change password</button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+
+
+
+

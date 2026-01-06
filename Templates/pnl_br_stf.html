@@ -1,0 +1,67 @@
+{% extends 'base_sidebar_staff.html' %}
+
+{% block page_content %}
+<style>
+  main {
+    margin-left: 0 !important;
+  }
+  .table-responsive {
+    max-height: 70vh;
+  }
+  .search-box {
+    max-width: 300px;
+  }
+
+</style>
+
+<h3 class="fw-bold text-primary mb-2">{{ gtg.branch_name }}</h3>
+
+<div class="row">
+        <div class="col-md-6">
+            <h4>Income</h4>
+            <table class="table table-bordered">
+                <tr class="table-success fw-bold">
+                    <th>Account</th><th>Total</th>
+                </tr>
+                {% for i in income_list %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.total }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="table-dark fw-bold">
+                    <td>Total Income</td>
+                    <td>{{ income_total }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="col-md-6">
+            <h4>Expenses</h4>
+            <table class="table table-bordered">
+                <tr class="table-danger fw-bold">
+                    <th>Account</th><th>Total</th>
+                </tr>
+                {% for e in expense_list %}
+                <tr>
+                    <td>{{ e.name }}</td>
+                    <td>{{ e.total }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="table-dark fw-bold">
+                    <td>Total Expenses</td>
+                    <td>{{ expense_total }}</td>
+                </tr>
+            </table>
+        </div>
+</div>
+
+<h3 class="mt-4 text-center">
+    {% if profit >= 0 %}
+        <span class="text-success">Net Profit: {{ profit }}</span>
+    {% else %}
+        <span class="text-danger">Net Loss: {{ profit }}</span>
+    {% endif %}
+</h3>
+
+{% endblock %}

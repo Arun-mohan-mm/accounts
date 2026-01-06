@@ -1,0 +1,84 @@
+{% extends 'base_admin.html' %}
+
+{% load static %}
+
+
+{% block title %}Add Staff{% endblock %}
+
+{% block content %}
+
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8 col-sm-10">
+        <div class="card shadow border-0 rounded-4">
+          <div class="card-body p-5">
+
+            <!-- Header with Back button -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2 class="text-primary fw-bold mb-0">Add Staff</h2>
+              <a href="{% url 'view_staff_adm' %}" class="btn btn-outline-secondary btn-sm">
+                ← Back
+              </a>
+            </div>
+
+            <!-- Form -->
+            <form action="{% url 'add_staff_adm' %}" method="post" class="needs-validation" novalidate>
+              {% csrf_token %}
+
+              <!-- First and Last Name -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="first_name" class="form-label">First Name</label>
+                  <input type="text" name="first_name" id="first_name" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="last_name" class="form-label">Last Name</label>
+                  <input type="text" name="last_name" id="last_name" class="form-control" required>
+                </div>
+              </div>
+
+              <!-- Username -->
+              <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" name="user_name" id="username" class="form-control" required>
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" name="email" id="email" class="form-control" required>
+              </div>
+
+              <!-- Password -->
+              <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" id="password" class="form-control" required>
+              </div>
+
+              <!-- Branch Selection -->
+              <div class="mb-4">
+                <label for="branch" class="form-label">Assign Branch</label>
+                <select name="branch" id="branch" class="form-select" required>
+                  <option value="">Select a Branch</option>
+                  {% for b in brn %}
+                    <option value="{{ b.id }}">{{ b.branch_name }} - {{ b.place }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary py-2">
+                  Add Staff
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

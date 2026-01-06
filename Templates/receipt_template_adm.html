@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: DejaVu Sans;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .receipt-container {
+            max-width: 700px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #999;
+            border-radius: 6px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .header div {
+            margin: 1px 0;   /* reduce vertical space */
+        }
+
+
+        .logo {
+            width: 80px;
+            height: auto;
+            margin-bottom: 8px;
+        }
+
+        .branch-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        td, th {
+            padding: 10px;
+            border: 1px solid #999;
+            font-size: 14px;
+        }
+
+        @media print {
+            #printButton { display: none !important; }
+            body { padding: 0; }
+            .receipt-container { border: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt-container" id="receiptArea">
+
+    <div class="header">
+
+        <img src="{{ logo_url }}" class="logo">
+
+        <div class="branch-name">{{ branch.branch_name }}</div>
+
+        <div>{{ branch.branch_address }}</div>
+
+        <div>Phone: {{ branch.phone }} &nbsp; | &nbsp; GSTIN: {{ branch.gstin }} &nbsp; | &nbsp; CIN: {{ branch.cin }}</div>
+    </div>
+
+    <h3 class="section-title">Transaction Receipt</h3>
+
+    <table>
+        <tr>
+            <th>Transaction ID</th>
+            <td>{{ t.id }}</td>
+        </tr>
+        <tr>
+            <th>Date</th>
+            <td>{{ t.date }}</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>{{ t.description }}</td>
+        </tr>
+        <tr>
+            <th>Account</th>
+            <td>{{ t.account.name }} ({{ t.account.acount_type.account_type }})</td>
+        </tr>
+        <tr>
+            <th>Type</th>
+            <td>{{ t.transaction_type|title }}</td>
+        </tr>
+        <tr>
+            <th>Amount</th>
+            <td>{{ t.amount }}</td>
+        </tr>
+        <!--
+        <tr>
+            <th>Balance After Transaction</th>
+            <td>{{ t.account.balance }}</td>
+        </tr>
+        -->
+    </table>
+
+    <p style="margin-top: 25px; font-style: italic;">
+        This is a system-generated receipt.
+    </p>
+
+</div>
+
+<div style="text-align: center; margin-top: 20px;">
+    <button id="printButton"
+            style="padding: 10px 20px; background: #007bff; border: none; color: white; cursor: pointer; border-radius: 5px;"
+            onclick="printReceipt()">
+        🖨️ Print Receipt
+    </button>
+</div>
+
+<script>
+function printReceipt() {
+    window.print();
+}
+</script>
+
+</body>
+</html>

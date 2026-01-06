@@ -1,0 +1,102 @@
+{% extends 'base_admin.html' %}
+
+{% load static %}
+
+
+{% block title %}Manage Branches{% endblock %}
+
+{% block content %}
+
+  <div class="container">
+
+    <!-- Page Title -->
+    <div class="card shadow-sm mb-5 border-0 rounded-4">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-bold mb-3 text-primary">Branch Management</h1>
+
+        <!-- Back Button -->
+        <button type="button"
+                onclick="window.location.href='{% url 'admin_home' %}'"
+                class="btn btn-secondary btn-sm mb-4">
+          ← Back
+        </button>
+
+        <!-- Manual Bootstrap Form -->
+        <form method="post" action="{% url 'mnge_branches_adm' %}" class="row g-3 mb-4">
+          {% csrf_token %}
+
+          <div class="col-md-6">
+            <label for="branch_name" class="form-label">Branch Name</label>
+            <input type="text" name="branch_name" id="branch_name" class="form-control" placeholder="Enter branch name" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="place" class="form-label">Place</label>
+            <input type="text" name="place" id="place" class="form-control" placeholder="Enter place" required>
+          </div>
+
+          <div class="col-12">
+            <label for="branch_address" class="form-label">Branch Address</label>
+            <textarea name="branch_address" id="branch_address" class="form-control" rows="3" placeholder="Enter branch address" required></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label for="pin_number" class="form-label">PIN Number</label>
+            <input type="text" name="pin_number" id="pin_number" class="form-control" placeholder="Enter PIN number" required>
+          </div>
+
+          <div class="col-md-4">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="text" name="phone" id="phone" class="form-control" placeholder="Enter phone number" required>
+          </div>
+
+          <div class="col-md-4">
+            <label for="gstin" class="form-label">GSTIN</label>
+            <input type="text" name="gstin" id="gstin" class="form-control" placeholder="Enter GSTIN">
+          </div>
+
+          <div class="col-md-6">
+            <label for="cin" class="form-label">CIN</label>
+            <input type="text" name="cin" id="cin" class="form-control" placeholder="Enter CIN">
+          </div>
+
+          <div class="col-12 mt-3">
+            <button type="submit" class="btn btn-primary">Add Branch</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Branch List -->
+    <div class="row g-4">
+      {% for b in kmk %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h5 class="card-title text-dark fw-semibold mb-2">{{ b.branch_name }}</h5>
+            <p class="card-text mb-1"><strong>Place:</strong> {{ b.place }}</p>
+            <p class="card-text mb-1"><strong>Address:</strong> {{ b.branch_address }}</p>
+            <p class="card-text mb-1"><strong>PIN:</strong> {{ b.pin_number }}</p>
+            <p class="card-text mb-1"><strong>Phone:</strong> {{ b.phone }}</p>
+            <p class="card-text mb-1"><strong>GSTIN:</strong> {{ b.gstin }}</p>
+            <p class="card-text mb-3"><strong>CIN:</strong> {{ b.cin }}</p>
+
+            <div class="d-flex gap-2">
+              <a href="{% url 'edit_branch_adm' b.id %}" class="btn btn-warning btn-sm text-white">
+                Edit
+              </a>
+              <a href="{% url 'delete_branch_adm' b.id %}"
+                 onclick="return confirm('Are you sure you want to delete this branch?')"
+                 class="btn btn-danger btn-sm">
+                Delete
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'base_admin.html' %}
+
+{% load static %}
+
+
+{% block title %}Manage Staff{% endblock %}
+
+{% block content %}
+
+
+  <div class="container">
+    <!-- Header Section -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold text-primary mb-0">Staff Management</h2>
+      <div class="d-flex flex-wrap mt-2 mt-md-0">
+        <a href="{% url 'admin_home' %}" class="btn btn-outline-secondary me-2 mb-2 mb-md-0">
+          ← Home
+        </a>
+        <a href="{% url 'add_staff_adm' %}" class="btn btn-primary mb-2 mb-md-0">
+          + Add New Staff
+        </a>
+      </div>
+    </div>
+
+
+    <!-- Staff Table -->
+    {% if v %}
+    <div class="card shadow border-0 rounded-4">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">First Name</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">Username</th>
+                <th scope="col">Email</th>
+                <th scope="col">Branch</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-center">Block</th>
+                 <th scope="col" class="text-center">Allow</th>
+                 <th scope="col" class="text-center">Remove</th>
+                 <th scope="col" class="text-center">Change branch</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for i in v %}
+              <tr>
+                <th scope="row">{{ forloop.counter }}</th>
+                <td>{{ i.staff.user.first_name }}</td>
+                <td>{{ i.staff.user.last_name }}</td>
+                <td>{{ i.staff.user.username }}</td>
+                <td>{{ i.staff.user.email }}</td>
+                <td>{{ i.staff_brch.branch_name }}</td>
+
+                <!-- Colored Status -->
+                <td>
+                  {% if i.staff.user.is_active %}
+                    <span class="badge bg-success">Active</span>
+                  {% else %}
+                    <span class="badge bg-danger">Inactive</span>
+                  {% endif %}
+                </td>
+
+                <!-- Action Buttons -->
+                <td class="text-center">
+                  <a href="{% url 'block_staff_adm' i.staff.user.id %}"
+                     class="btn btn-warning btn-sm me-2"
+                     onclick="return confirm('Block this staff member from logging in?')">
+                    Block
+                  </a>
+                </td>
+
+                <td class="text-center">
+                  <a href="{% url 'allow_staff_adm' i.staff.user.id %}"
+                     class="btn btn-success btn-sm me-2"
+                     onclick="return confirm('Allow this staff member to log in?')">
+                    Allow
+                  </a>
+                </td>
+
+                 <td class="text-center">
+                  <a href="{% url 'remove_staff_adm' i.staff.user.id %}"
+                     class="btn btn-danger btn-sm me-2"
+                     onclick="return confirm('Are you sure you want to permanently remove this staff member?')">
+                    Remove
+                  </a>
+                 </td>
+
+                 <td class="text-center">
+                  <a href="{% url 'chage_brnch_stf_adm' i.id %}"
+                     class="btn btn-success btn-sm text-white me-2">
+                    Change Branch
+                  </a>
+                </td>
+
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-5">
+      <h4 class="text-muted">No staff members found.</h4>
+    </div>
+    {% endif %}
+  </div>
+{% endblock %}
